@@ -29,6 +29,12 @@
     - Geo-restriction can mitigate this type of attack.
     - Updating packages in the application server. 
 
+2. ## SYN Flood Attack:
+   This one is also known as a DDoS attack sending SYNC packets with incomplete three-way handshake requests. Actually, the legitimate request completes the full three-way handshake method with the server but intruders or attackers send a SYN packet to the server but can't send a response to the server's ACK packet and the server wait for it. 
+
+    Causes: 
+     - Incomplete SYN packet connection: This state can be exploited by attackers to create a large number of half-open connections that consume server resources.
+     -  Stateful behavior of servers:  
 
 
  
