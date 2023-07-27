@@ -1,6 +1,6 @@
 # Attack Methods:
 
-# 1. Challenge Collapsar (CC):
+1. ## Challenge Collapsar (CC):
    Attackers use this technique using HTTP protocol on the application layer. It is mainly a forged HTTP request that the attacker sends a large number of packets to a web server frequently which makes the web server's resources unavailable for legitimate users. This DDoS attack looks like a legitimate request but its packet size and manipulation time are higher when the web server process it got stack to process smoothly. 
 
    Causes: 
