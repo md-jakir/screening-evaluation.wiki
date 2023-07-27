@@ -1,6 +1,38 @@
 # Attack Methods:
 
-1. ## Challenge Collapsar (CC):
-   Attackers use this technique over HTTP protocol on the application layer. It is mainly a forged HTTP request that the attacker sends a large number of packets to a web server frequently which makes the web server's resources unavailable for legitimate users. 
+# 1. Challenge Collapsar (CC):
+   Attackers use this technique using HTTP protocol on the application layer. It is mainly a forged HTTP request that the attacker sends a large number of packets to a web server frequently which makes the web server's resources unavailable for legitimate users. This DDoS attack looks like a legitimate request but its packet size and manipulation time are higher when the web server process it got stack to process smoothly. 
+
+   Causes: 
+    - If the network firewall doesn't appropriately configure
+    - If the application has security holes or buggy application
+    - The web server isn't configured with proper security policies like CSP, HSTS, and X-content-type-security-policy
+    
+   Identify:
+    - If the web server response is slow and resource usage goes high
+    - Use network packet analyzer tools like tcpdump to investigate the situation
+    - Use a monitoring tool to monitor the machine's metrics like CPU, memory, and so on. 
+    - Can use ELK stack to filter specific API call requests and analysis it
+    - Need to debug more the Apache or Nginx logs whatever the web engine is.
+    - Can set up alerting system with Prometheus and Grafana that will generate an alert if exceeded the defined threshold value for CPU or memory usage.
+  
+   Effects:
+    - This attack reduces the server performance
+    - it occupies the server's resources
+    - As it is a DDoS attack so it could be damaged the server's functionality to get from outside
+    - it creates network conization
+    - It consumes huge bandwidth 
+
+   Mitigation:
+    - To mitigate it can be used WAF 
+    - Properly configure the physical firewall like which type of packets should allow in and out.
+    - Geo-restriction can mitigate this type of attack.
+    - Updating packages in the application server. 
+
+
+
+ 
+
+
 
    
