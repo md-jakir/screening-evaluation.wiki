@@ -34,7 +34,8 @@
 
     Causes: 
      - Incomplete SYN packet connection: This state can be exploited by attackers to create a large number of half-open connections that consume server resources.
-     -  Stateful behavior of servers:  
+     -  Stateful behavior of servers: Mainly servers are stateful in nature because it keeps the state information until complete the session over the three-way handshake. So for larger requests, it should execute larger instructions. 
+     - 
 
 
  
