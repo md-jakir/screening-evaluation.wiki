@@ -60,8 +60,40 @@
       - Regular patching and hardening
       - Network behavior analysis
       
+3. **SSL Attack:**
+    SSL attack is like exploits the SSL/TLS protection if there is a weakness in the protocol version or cipher algorithm. Some weak ciphers are enabled in the server by default as well as enabled some older TLS versions also. 
 
+    Causes:
+      - Don't use trusted CA certificated
+      - Use weak algorithm ciphers
+      - SSL certificate isn't signed by reliable CA like DigiCert, GeoTrust, Symantec, SagtiGo, and so on.
+      - Use Let's Encrypt or self-signed in the production server
+      - Enabling older TLS version (SSLv3, TLS1 TLS1.1) and weak ciphers
+      - Not enable HSTS policy in the server
+     
+    Identify: 
+      - Checking server's configuration for SSL settings
+      - Scanning websites using online tools (https://www.ssllabs.com/ssltest/index.html)
+      - Check certificate validation
+      - Scan the website using various security tools like Nikto, Burp Suit, Nessus
 
+    Effects:
+      - Sensitive data stealing by man-in-the-middle attack
+      - As SSL secures and encrypts the data over the internet, if an SSL attack occurs then it could be happen huge financial loss
+      - Private data could be exposed
+      - It Could be account compromised. 
+      - Downtime and service outage. 
+
+    Mitigation:
+      - Update server configuration 
+      - Disabling older SSL/TLS versions
+      - Disabling weak ciphers 
+      - Renewed SSL certificate before expired
+      - Enabling HSTS policy in the server
+      - Make a private key password protected
+      - Use strong cipher algorithm SSL certificate. 
+
+     
 
  
 
