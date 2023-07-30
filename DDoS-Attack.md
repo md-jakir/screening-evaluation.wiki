@@ -35,7 +35,32 @@
     Causes: 
      - Incomplete SYN packet connection: This state can be exploited by attackers to create a large number of half-open connections that consume server resources.
      -  Stateful behavior of servers: Mainly servers are stateful in nature because it keeps the state information until complete the session over the three-way handshake. So for larger requests, it should execute larger instructions. 
-     - 
+     - Traffic mechanism using Asymmetric: In a normal way server handles a small number of requests but when the SYN flood attack starts a large number of requests are sent without completing a three-way handshake. 
+     - Server resource consumption: As the attacker sends a large volume of SYN packet server allocates resources for these half-open connections but the attacker don't send ACK packet and resources are exhausted. 
+     
+
+    Identify: 
+      - Using network analyzing tools like Wireshark, tcpdump
+      - Noticing the connection request
+      - find the per IP's connection number using the Linux CLI command (netstat -tn 2>/dev/null | grep :443 | awk '{print $5}' | cut -d: -f1 | sort | uniq -c | sort -nr | head)
+      - It could be found SYN_RECV connections using Linux CLI command (netstat -an | grep SYN_RECV)
+  
+    Effect:
+      - Application will be unavailable
+      - Server slow responding
+      - Application can be crashed
+      - Network congestion
+      - Reduce the revenue and productivity
+
+    Mitigation
+      - Enabling SYN cookies in the server
+      - Configuring rate limiting mechanism
+      - Configuring a firewall for SYN requests for suspicious IP
+      - Configuring WAF for application protection
+      - Regular patching and hardening
+      - Network behavior analysis
+      
+
 
 
  
